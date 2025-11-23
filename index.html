@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F8F8F4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #EFEFEB;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #666;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            margin-top: 70px;
+            padding: 4rem 2rem;
+            background-color: #EFEFEB;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #222;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: #0E447D;
+            color: #F8F8F4;
+            text-decoration: none;
+            border-radius: 0px;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #1459A8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #222;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .project-card {
+            background-color: #EFEFEB;
+            border-radius: 0px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+
+        .project-description {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: #E5E5E1;
+            padding: 0.3rem 0.8rem;
+            border-radius: 0px;
+            font-size: 0.85rem;
+            color: #333;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background-color: #EFEFEB;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 0px;
+            transition: transform 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+            background-color: #E5E5E1;
+        }
+
+        .contact-section {
+            background-color: #EFEFEB;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #333;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: #666;
+        }
+
+        footer {
+            background-color: #333;
+            color: #F8F8F4;
+            text-align: center;
+            padding: 2rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #0E447D; /* color que quieras */
+        }
+        .logo-portfolio svg {
+        width: 32px;
+        height: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background-color: #EFEFEB;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.15.1/devicon.min.css">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons-font@v10/font/simple-icons.min.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Portafolio</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+              <!--  <li><i class="fa fa-arrow-left fa-lg"></i><link rel="stylesheet" href="#"></li> -->
+
+            </ul>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <h1>Proyectos</h1>
+        <p>Hola, soy Marcos Chamber. Aquí pueden ver mis proyectos actuales; iré actualizando el portafolio.</p>
+        <a href="#proyectos" class="cta-button" >Ver Proyectos</a>
+    </section>
+
+    <section class="container" id="proyectos">
+        <h2 class="section-title">Últimos Trabajos</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="Panel Estadistico.png" alt="Proyecto 1" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">Dashboard de ventas</h3>
+                    <p class="project-description">Dashboard administrativo moderno desarrollado con Angular 20 y CSS puro, implementando SQLite como base de datos local.</p>
+                    <div class="project-tags">
+                        <span class="tag">Angula 20</span>
+                        <span class="tag">CS3</span>
+                        <span class="tag">SQLite</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="Landing Page.png" alt="Proyecto 2" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">Landing Page</h3>
+                    <p class="project-description">Landing page moderna y atractiva diseñada para reclutamiento y captación de talento. Desarrollada con HTML, Node.js y Tailwind CSS</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">Node.js</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="project-card">
+                <img src="Panel Django.png" alt="Proyecto 3" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">Panel Ingresos/Gastos Django</h3>
+                    <p class="project-description">Dashboard financiero empresarial desarrollado con Django, PostgreSQL, HTML y Materialize CSS.</p>
+                    <div class="project-tags">
+                        <span class="tag">Django</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">HTML</span>
+                        <span class="tag">Materialize CSS</span>
+                        <span class="tag">Chart.js</span>
+                        <span class="tag">Plotly</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+             <div class="project-card">
+                <img src="ImagenDulces.png" alt="Proyecto 4" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">Landing Page Pastelería</h3>
+                    <p class="project-description">Esta página web está desarrollada utilizando tecnologías fundamentales del front-end: HTML, CSS y JavaScript.</p>
+                    <div class="project-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Design</span>
+                    </div>
+                </div>
+            </div>
+<!--
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop" alt="Proyecto 5" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">Proyecto título</h3>
+                    <p class="project-description">Esta es una descripción minimalista del proyecto que explica brevemente de qué se trata.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Django</span>
+                    </div>
+                </div>
+            </div> 
+
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop" alt="Proyecto 6" class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">Proyecto título</h3>
+                    <p class="project-description">Esta es una descripción minimalista del proyecto que explica brevemente de qué se trata.</p>
+                    <div class="project-tags">
+                        <span class="tag">CSS</span>
+                        <span class="tag">Animation</span>
+                    </div>
+                </div>
+            </div> 
+        </div> -->
+    </section>
+
+   <section class="container" id="habilidades">
+    <h2 class="section-title">Habilidades</h2>
+
+    <div class="skills-grid">
+        <!-- Lenguajes -->
+        <div class="skill-item"><i class="devicon-python-plain"></i><br>Python</div>
+        <div class="skill-item"><i class="devicon-java-plain"></i><br>Java</div>
+        <div class="skill-item"><i class="devicon-javascript-plain"></i><br>JavaScript</div>
+        <div class="skill-item"><i class="devicon-typescript-plain"></i><br>TypeScript</div>
+        <div class="skill-item"><i class="devicon-html5-plain"></i><br>HTML5</div>
+        <div class="skill-item"><i class="devicon-css3-plain"></i><br>CSS3</div>
+        <div class="skill-item"><i class="devicon-dart-plain"></i><br>Dart</div>
+        <div class="skill-item"><i class="devicon-php-plain"></i><br>PHP</div>
+
+        <!-- Frameworks -->
+        <div class="skill-item"><i class="devicon-angularjs-plain"></i><br>Angular</div>
+        <div class="skill-item"><i class="devicon-react-original"></i><br>React</div>
+        <div class="skill-item"><i class="devicon-vuejs-plain"></i><br>Vue.js</div>
+        <div class="skill-item"><i class="devicon-nodejs-plain"></i><br>Node.js</div>
+        <div class="skill-item"><i class="devicon-spring-plain"></i><br>Spring Boot</div>
+        <div class="skill-item"><i class="devicon-django-plain"></i><br>Django</div>
+        <div class="skill-item"><i class="devicon-flutter-plain"></i><br>Flutter</div>
+
+        <!-- Bases de datos / Cloud / Datos -->
+        <div class="skill-item"><i class="devicon-mysql-plain"></i><br>MySQL</div>
+        <div class="skill-item"><i class="devicon-postgresql-plain"></i><br>PostgreSQL</div>
+        <div class="skill-item"><i class="devicon-sqlite-plain"></i><br>SQLite</div>
+        <div class="skill-item"><i class="devicon-mongodb-plain"></i><br>MongoDB</div>
+        <div class="skill-item"><i class="devicon-microsoftsqlserver-plain"></i><br>SQL Server</div>
+        <div class="skill-item"><i class="devicon-oracle-plain"></i><br>Oracle</div>
+        <div class="skill-item"><i class="devicon-azure-plain"></i><br>Azure</div>
+        <!-- JSON como icono -->
+        <div class="skill-item"><i>{}</i><br>JSON</div>
+
+        <!-- XML como icono -->
+        <div class="skill-item"><i>XML</i><br>XML</div>
+        <div class="skill-item"><i class="devicon-firebase-plain"></i><br>Firebase</div>
+
+        <!-- Cloud -->
+        <div class="skill-item"><i class="devicon-googlecloud-plain"></i><br>Google Cloud</div>
+        <div class="skill-item"><i class="devicon-amazonwebservices-plain"></i><br>AWS</div>
+
+        <!-- DevOps -->
+        <div class="skill-item"><i class="devicon-docker-plain"></i><br>Docker</div>
+        <div class="skill-item"><i class="devicon-git-plain"></i><br>Git</div>
+        <div class="skill-item"><i class="devicon-github-original"></i><br>GitHub</div>
+        <div class="skill-item"><i class="devicon-gitlab-plain"></i><br>GitLab</div>
+
+        <!-- Diseño -->
+        <div class="skill-item"><i class="devicon-figma-plain"></i><br>Figma</div>
+
+        <!-- Data / BI -->
+        <div class="skill-item"><i class="si si-powerbi"></i><br> Power Bi</div>
+        <div class="skill-item"><i class="si si-microsoftexcel"></i><br>Excel</div>
+
+        <!-- Otros importantes -->
+        <div class="skill-item"><i class="devicon-linux-plain"></i><br>Linux</div>
+        <div class="skill-item"><i class="devicon-windows8-original"></i><br>Windows</div>
+        <div class="skill-item"><i class="devicon-visualstudio-plain"></i><br>VS Studio</div>
+        <div class="skill-item"><i class="devicon-vscode-plain"></i><br>VS Code</div>
+        <div class="skill-item"><i class="devicon-trello-plain"></i><br>Trello</div>
+        <div class="skill-item"><i class="devicon-jira-plain"></i><br>Jira</div>
+    </div>
+</section>
+
+    <footer>
+        <p>&copy; 2025 Portafolio de proyectos. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        var menuToggle = document.getElementById('menuToggle');
+        var navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        var links = document.querySelectorAll('.nav-links a');
+        links.forEach(function(link) {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        var anchors = document.querySelectorAll('a[href^="#"]');
+        anchors.forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        var observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        var elements = document.querySelectorAll('.project-card, .skill-item');
+        elements.forEach(function(el) {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s, transform 0.5s';
+            observer.observe(el);
+        });
+    </script>
+    
+</body>
+</html>
+
